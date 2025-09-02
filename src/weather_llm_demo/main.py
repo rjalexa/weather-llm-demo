@@ -253,7 +253,20 @@ async def get_config():
 if __name__ == "__main__":
     import uvicorn
 
+    # Diagnostic logs to validate port configuration
     print("🌤️  Starting Weather LLM Demo Server...")
     print(f"📍 Station: Rome {STATION_ID}")
-    print("🔗 Open http://localhost:8000 in your browser")
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    
+    # DEBUG: Check environment variables
+    port_from_env = os.getenv("PORT")
+    host_from_env = os.getenv("HOST")
+    print(f"🐛 DEBUG: PORT from env: {port_from_env}")
+    print(f"🐛 DEBUG: HOST from env: {host_from_env}")
+    print(f"🐛 DEBUG: Using hardcoded port: 8000")
+    
+    print("� Open http://localhost:8000 in your browser")
+    # Get host and port from environment with fallbacks
+    host = os.getenv("HOST", "0.0.0.0")
+    port = int(os.getenv("PORT", 8000))
+    
+    uvicorn.run(app, host=host, port=port)

@@ -26,9 +26,12 @@ COPY --from=builder /app/.venv /app/.venv
 # Copy application code
 COPY . .
 
+# Ensure .env file is explicitly copied (in case .dockerignore excludes it)
+COPY .env .env
+
 # Set PATH to use virtual environment
 ENV PATH="/app/.venv/bin:$PATH"
 
-EXPOSE 8000
+EXPOSE 8001
 
 CMD ["python", "-m", "weather_llm_demo.main"]
